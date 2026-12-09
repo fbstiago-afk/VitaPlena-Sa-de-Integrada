@@ -1,0 +1,59 @@
+table dProfissionais
+	lineageTag: e83fd5cf-4d3c-57f2-a818-4692a91dcfcd
+
+	column ID_Profissional
+		dataType: string
+		lineageTag: 5e9113f2-7988-55c8-9e41-5a64df48b29a
+		summarizeBy: none
+		sourceColumn: ID_Profissional
+
+	column Nome_Profissional
+		dataType: string
+		lineageTag: 395c9a0d-d609-5b57-8b40-42feebec9d72
+		summarizeBy: none
+		sourceColumn: Nome_Profissional
+
+	column Especialidade
+		dataType: string
+		lineageTag: cadf856f-9951-5ad4-b03f-dc4546bf5baf
+		summarizeBy: none
+		sourceColumn: Especialidade
+
+	column Subespecialidade
+		dataType: string
+		lineageTag: 8960a803-4cf5-52f0-a77d-bba9e5009ca6
+		summarizeBy: none
+		sourceColumn: Subespecialidade
+
+	column Tipo_Vinculo
+		dataType: string
+		lineageTag: c52d8bcf-e970-5baa-9cf5-e357c10d07d4
+		summarizeBy: none
+		sourceColumn: Tipo_Vinculo
+
+	column Percentual_Repasse
+		dataType: double
+		lineageTag: ee460351-71d7-56bc-b293-f02150453184
+		summarizeBy: none
+		sourceColumn: Percentual_Repasse
+
+	column ID_Unidade_Principal
+		dataType: string
+		lineageTag: a79f8e74-e1ae-5d0d-9a44-99515496112b
+		summarizeBy: none
+		sourceColumn: ID_Unidade_Principal
+
+	column Horas_Semanais
+		dataType: decimal
+		lineageTag: 85b922a8-10cc-50eb-9874-38742db8f0ee
+		summarizeBy: none
+		sourceColumn: Horas_Semanais
+
+	partition dProfissionais = m
+		mode: import
+		source =
+				let
+				    Headers = Table.PromoteHeaders(Excel.Workbook(File.Contents(CaminhoFonte), null, true){[Item="dProfissionais",Kind="Sheet"]}[Data], [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Headers, {"ID_Profissional", "Nome_Profissional", "Especialidade", "Subespecialidade", "Tipo_Vinculo", "Percentual_Repasse", "ID_Unidade_Principal", "Horas_Semanais"})
+				in
+				    Table.TransformColumnTypes(Selected, {{"ID_Profissional", type text}, {"Nome_Profissional", type text}, {"Especialidade", type text}, {"Subespecialidade", type text}, {"Tipo_Vinculo", type text}, {"Percentual_Repasse", type number}, {"ID_Unidade_Principal", type text}, {"Horas_Semanais", Currency.Type}}, "en-US")

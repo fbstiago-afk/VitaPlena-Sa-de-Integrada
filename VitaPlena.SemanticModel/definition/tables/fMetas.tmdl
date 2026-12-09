@@ -1,0 +1,80 @@
+table fMetas
+	lineageTag: c6a3d19f-e09f-53a0-b538-b5c1d3a7d435
+
+	column Data_Competencia
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: a852be05-0b7f-5c72-975b-f211d31d1168
+		summarizeBy: none
+		sourceColumn: Data_Competencia
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano_Mes
+		dataType: string
+		lineageTag: d216b02f-2f16-5322-9bf4-127b2e2bd0de
+		summarizeBy: none
+		sourceColumn: Ano_Mes
+
+	column ID_Unidade
+		dataType: string
+		lineageTag: 8807fb88-6e0f-5585-a4e6-99b8d90ede9e
+		summarizeBy: none
+		sourceColumn: ID_Unidade
+
+	column Especialidade
+		dataType: string
+		lineageTag: 85992130-6d66-518f-8038-9508e8b92c6f
+		summarizeBy: none
+		sourceColumn: Especialidade
+
+	column Meta_Faturamento
+		dataType: decimal
+		lineageTag: 1efbf213-9a41-53ec-a699-a90002e5161b
+		summarizeBy: none
+		sourceColumn: Meta_Faturamento
+
+	column Meta_Margem_Contribuicao
+		dataType: decimal
+		lineageTag: 8cd963c7-76b9-598c-bbfa-7b3488dad04a
+		summarizeBy: none
+		sourceColumn: Meta_Margem_Contribuicao
+
+	column Meta_Ocupacao_Pct
+		dataType: double
+		lineageTag: 42eac669-72c0-5c87-9374-f6c38c70344f
+		summarizeBy: none
+		sourceColumn: Meta_Ocupacao_Pct
+
+	column Meta_NoShow_Max_Pct
+		dataType: double
+		lineageTag: e36efc39-141a-58db-a0ee-aca4a9285cce
+		summarizeBy: none
+		sourceColumn: Meta_NoShow_Max_Pct
+
+	column Fator_Corte_Mes
+		dataType: double
+		lineageTag: 8139bb1a-0202-50ad-80d7-80ae7d518adf
+		summarizeBy: none
+		sourceColumn: Fator_Corte_Mes
+
+	column Meta_Faturamento_Ate_Corte
+		dataType: decimal
+		lineageTag: f67cd6c8-83e4-548f-9844-78a695f690ea
+		summarizeBy: none
+		sourceColumn: Meta_Faturamento_Ate_Corte
+
+	column Meta_Margem_Ate_Corte
+		dataType: decimal
+		lineageTag: 6cbc4424-6fd9-56cc-9eb8-74880d957f4f
+		summarizeBy: none
+		sourceColumn: Meta_Margem_Ate_Corte
+
+	partition fMetas = m
+		mode: import
+		source =
+				let
+				    Headers = Table.PromoteHeaders(Excel.Workbook(File.Contents(CaminhoFonte), null, true){[Item="fMetas",Kind="Sheet"]}[Data], [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Headers, {"Data_Competencia", "Ano_Mes", "ID_Unidade", "Especialidade", "Meta_Faturamento", "Meta_Margem_Contribuicao", "Meta_Ocupacao_Pct", "Meta_NoShow_Max_Pct", "Fator_Corte_Mes", "Meta_Faturamento_Ate_Corte", "Meta_Margem_Ate_Corte"})
+				in
+				    Table.TransformColumnTypes(Selected, {{"Data_Competencia", type date}, {"Ano_Mes", type text}, {"ID_Unidade", type text}, {"Especialidade", type text}, {"Meta_Faturamento", Currency.Type}, {"Meta_Margem_Contribuicao", Currency.Type}, {"Meta_Ocupacao_Pct", type number}, {"Meta_NoShow_Max_Pct", type number}, {"Fator_Corte_Mes", type number}, {"Meta_Faturamento_Ate_Corte", Currency.Type}, {"Meta_Margem_Ate_Corte", Currency.Type}}, "en-US")

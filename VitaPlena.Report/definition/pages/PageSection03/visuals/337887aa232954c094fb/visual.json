@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "337887aa232954c094fb",
+  "position": {
+    "x": 650,
+    "y": 320,
+    "z": 487,
+    "width": 606,
+    "height": 346,
+    "tabOrder": 487
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Fluxo DRE HTML"
+                }
+              },
+              "queryRef": "Medidas.Fluxo DRE HTML"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

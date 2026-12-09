@@ -1,0 +1,62 @@
+table dUnidades
+	lineageTag: b8d0afac-a9ef-5165-ac5b-b57a6423aa7f
+
+	column ID_Unidade
+		dataType: string
+		lineageTag: d998bccd-e548-56e4-8f3b-a4539cc8f059
+		summarizeBy: none
+		sourceColumn: ID_Unidade
+
+	column Nome_Unidade
+		dataType: string
+		lineageTag: af988a33-3884-5b83-bbc6-3ef34316a147
+		summarizeBy: none
+		sourceColumn: Nome_Unidade
+
+	column Cidade
+		dataType: string
+		lineageTag: 3676dad8-7b60-5e2e-94ee-2600c5093aa3
+		summarizeBy: none
+		sourceColumn: Cidade
+
+	column Estado
+		dataType: string
+		lineageTag: 5021ae2e-c158-52de-a571-a62714cb92a0
+		summarizeBy: none
+		sourceColumn: Estado
+
+	column Regiao
+		dataType: string
+		lineageTag: 1c914b29-ec9b-5991-80df-ca39cfee3f36
+		summarizeBy: none
+		sourceColumn: Regiao
+
+	column Qtd_Salas
+		dataType: int64
+		lineageTag: be8e301d-8416-5f85-8384-b9b9b22bc520
+		summarizeBy: none
+		sourceColumn: Qtd_Salas
+
+	column Data_Abertura
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 038831d6-d153-5dc7-b999-39df463b23dc
+		summarizeBy: none
+		sourceColumn: Data_Abertura
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Custo_Fixo_Mensal_Base
+		dataType: decimal
+		lineageTag: 5f23ff38-db0b-5fa8-a52f-1a0e95ca117f
+		summarizeBy: none
+		sourceColumn: Custo_Fixo_Mensal_Base
+
+	partition dUnidades = m
+		mode: import
+		source =
+				let
+				    Headers = Table.PromoteHeaders(Excel.Workbook(File.Contents(CaminhoFonte), null, true){[Item="dUnidades",Kind="Sheet"]}[Data], [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Headers, {"ID_Unidade", "Nome_Unidade", "Cidade", "Estado", "Regiao", "Qtd_Salas", "Data_Abertura", "Custo_Fixo_Mensal_Base"})
+				in
+				    Table.TransformColumnTypes(Selected, {{"ID_Unidade", type text}, {"Nome_Unidade", type text}, {"Cidade", type text}, {"Estado", type text}, {"Regiao", type text}, {"Qtd_Salas", Int64.Type}, {"Data_Abertura", type date}, {"Custo_Fixo_Mensal_Base", Currency.Type}}, "en-US")

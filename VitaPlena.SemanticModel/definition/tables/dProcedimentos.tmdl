@@ -1,0 +1,59 @@
+table dProcedimentos
+	lineageTag: 29a01c36-228a-5573-bf46-863af54c157b
+
+	column ID_Procedimento
+		dataType: string
+		lineageTag: 8a3d1020-a05e-5e8a-bc53-20ee041f71dc
+		summarizeBy: none
+		sourceColumn: ID_Procedimento
+
+	column Nome_Procedimento
+		dataType: string
+		lineageTag: eb5e67c9-3553-594f-b141-db781bc8b5a9
+		summarizeBy: none
+		sourceColumn: Nome_Procedimento
+
+	column Especialidade
+		dataType: string
+		lineageTag: 18064d9d-3eda-53df-97db-c22a1152e5a2
+		summarizeBy: none
+		sourceColumn: Especialidade
+
+	column Categoria_Receita
+		dataType: string
+		lineageTag: 0cc2e932-f716-5f51-9cab-296c19463db2
+		summarizeBy: none
+		sourceColumn: Categoria_Receita
+
+	column Preco_Base
+		dataType: decimal
+		lineageTag: a8eb2ca9-970b-56d0-862d-601bac95c4d7
+		summarizeBy: none
+		sourceColumn: Preco_Base
+
+	column Custo_Insumo_Padrao
+		dataType: decimal
+		lineageTag: 06e8c679-5628-5a6e-a506-49df36ca97b8
+		summarizeBy: none
+		sourceColumn: Custo_Insumo_Padrao
+
+	column Duracao_Padrao_Min
+		dataType: int64
+		lineageTag: 0c04d2f1-4ac2-5caf-9d2c-e7700accfe59
+		summarizeBy: none
+		sourceColumn: Duracao_Padrao_Min
+
+	column Recorrencia_Sugerida_Dias
+		dataType: int64
+		lineageTag: a66f7e88-7824-587e-a29f-0523063444ca
+		summarizeBy: none
+		sourceColumn: Recorrencia_Sugerida_Dias
+
+	partition dProcedimentos = m
+		mode: import
+		source =
+				let
+				    Headers = Table.PromoteHeaders(Excel.Workbook(File.Contents(CaminhoFonte), null, true){[Item="dProcedimentos",Kind="Sheet"]}[Data], [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Headers, {"ID_Procedimento", "Nome_Procedimento", "Especialidade", "Categoria_Receita", "Preco_Base", "Custo_Insumo_Padrao", "Duracao_Padrao_Min", "Recorrencia_Sugerida_Dias"})
+				in
+				    Table.TransformColumnTypes(Selected, {{"ID_Procedimento", type text}, {"Nome_Procedimento", type text}, {"Especialidade", type text}, {"Categoria_Receita", type text}, {"Preco_Base", Currency.Type}, {"Custo_Insumo_Padrao", Currency.Type}, {"Duracao_Padrao_Min", Int64.Type}, {"Recorrencia_Sugerida_Dias", Int64.Type}}, "en-US")

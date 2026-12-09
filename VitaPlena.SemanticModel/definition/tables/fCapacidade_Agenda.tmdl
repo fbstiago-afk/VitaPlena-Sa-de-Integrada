@@ -1,0 +1,92 @@
+table fCapacidade_Agenda
+	lineageTag: 9bdf5ed8-f3d7-512e-a48f-5b0f5b825b54
+
+	column Data_Competencia
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: e3d7265e-8a91-523e-a309-286d7e8cf610
+		summarizeBy: none
+		sourceColumn: Data_Competencia
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano_Mes
+		dataType: string
+		lineageTag: 1b1b94d0-3d50-5067-8624-affdc6cda317
+		summarizeBy: none
+		sourceColumn: Ano_Mes
+
+	column ID_Unidade
+		dataType: string
+		lineageTag: 67478e31-d301-5a4c-b7c3-99c10603b370
+		summarizeBy: none
+		sourceColumn: ID_Unidade
+
+	column ID_Profissional
+		dataType: string
+		lineageTag: 149d1c96-4e9a-5bc7-84ef-2ed6c1e34bf7
+		summarizeBy: none
+		sourceColumn: ID_Profissional
+
+	column Especialidade
+		dataType: string
+		lineageTag: 26391075-c38c-520f-a410-4b58bc680cb9
+		summarizeBy: none
+		sourceColumn: Especialidade
+
+	column Horas_Disponiveis
+		dataType: decimal
+		lineageTag: 35e6c9b6-25bd-54c2-96fb-688d75fc6447
+		summarizeBy: none
+		sourceColumn: Horas_Disponiveis
+
+	column Slots_Disponiveis
+		dataType: int64
+		lineageTag: b862dfac-e592-5001-975c-d092dbbd3ddf
+		summarizeBy: none
+		sourceColumn: Slots_Disponiveis
+
+	column Custo_Fixo_Alocado
+		dataType: decimal
+		lineageTag: 672eafb9-7bf2-5106-b4bc-7a3c895a67a0
+		summarizeBy: none
+		sourceColumn: Custo_Fixo_Alocado
+
+	column Dias_Uteis_Mes
+		dataType: int64
+		lineageTag: d509675a-70da-5faf-b881-c3d76df3a7d3
+		summarizeBy: none
+		sourceColumn: Dias_Uteis_Mes
+
+	column Dias_Uteis_Ate_Corte
+		dataType: int64
+		lineageTag: 070deca2-f66e-5e97-abae-2cf00867b6e8
+		summarizeBy: none
+		sourceColumn: Dias_Uteis_Ate_Corte
+
+	column Fator_Corte_Mes
+		dataType: double
+		lineageTag: 8503edea-38f6-51b1-be1e-dff32629a5ed
+		summarizeBy: none
+		sourceColumn: Fator_Corte_Mes
+
+	column Horas_Disponiveis_Ate_Corte
+		dataType: decimal
+		lineageTag: d9b6982c-1be2-55cc-8183-2869cea518f4
+		summarizeBy: none
+		sourceColumn: Horas_Disponiveis_Ate_Corte
+
+	column Slots_Disponiveis_Ate_Corte
+		dataType: int64
+		lineageTag: 49e1b6e9-d4fc-5bc4-a6fe-8632170967b5
+		summarizeBy: none
+		sourceColumn: Slots_Disponiveis_Ate_Corte
+
+	partition fCapacidade_Agenda = m
+		mode: import
+		source =
+				let
+				    Headers = Table.PromoteHeaders(Excel.Workbook(File.Contents(CaminhoFonte), null, true){[Item="fCapacidade_Agenda",Kind="Sheet"]}[Data], [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Headers, {"Data_Competencia", "Ano_Mes", "ID_Unidade", "ID_Profissional", "Especialidade", "Horas_Disponiveis", "Slots_Disponiveis", "Custo_Fixo_Alocado", "Dias_Uteis_Mes", "Dias_Uteis_Ate_Corte", "Fator_Corte_Mes", "Horas_Disponiveis_Ate_Corte", "Slots_Disponiveis_Ate_Corte"})
+				in
+				    Table.TransformColumnTypes(Selected, {{"Data_Competencia", type date}, {"Ano_Mes", type text}, {"ID_Unidade", type text}, {"ID_Profissional", type text}, {"Especialidade", type text}, {"Horas_Disponiveis", Currency.Type}, {"Slots_Disponiveis", Int64.Type}, {"Custo_Fixo_Alocado", Currency.Type}, {"Dias_Uteis_Mes", Int64.Type}, {"Dias_Uteis_Ate_Corte", Int64.Type}, {"Fator_Corte_Mes", type number}, {"Horas_Disponiveis_Ate_Corte", Currency.Type}, {"Slots_Disponiveis_Ate_Corte", Int64.Type}}, "en-US")

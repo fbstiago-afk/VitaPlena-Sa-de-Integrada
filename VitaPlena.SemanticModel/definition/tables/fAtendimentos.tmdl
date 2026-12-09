@@ -1,0 +1,197 @@
+table fAtendimentos
+	lineageTag: a8ac6d5e-bbe2-5684-90df-8cb17b9f9984
+
+	column ID_Atendimento
+		dataType: string
+		lineageTag: c8e13d8e-0e5c-5fea-8b36-af5b1e3083cd
+		summarizeBy: none
+		sourceColumn: ID_Atendimento
+
+	column Data_Agendamento
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 4e860397-cc66-50ed-9cb0-b74c295ba0eb
+		summarizeBy: none
+		sourceColumn: Data_Agendamento
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Data_Atendimento
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 8433af76-8ab9-51c2-9a45-c59b3a869e1e
+		summarizeBy: none
+		sourceColumn: Data_Atendimento
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Horario_Agenda
+		dataType: string
+		lineageTag: 6beb89d9-be65-524c-84ef-d5f24e5f875c
+		summarizeBy: none
+		sourceColumn: Horario_Agenda
+
+	column Turno
+		dataType: string
+		lineageTag: 61f38d62-aa1d-5b25-8bca-1e526f74ddee
+		summarizeBy: none
+		sourceColumn: Turno
+
+	column Antecedencia_Dias
+		dataType: int64
+		lineageTag: d2c13e84-f28f-5b8a-9035-c7ce2a9965f0
+		summarizeBy: none
+		sourceColumn: Antecedencia_Dias
+
+	column ID_Unidade
+		dataType: string
+		lineageTag: 14329bdd-6b20-534e-a82a-9740fd4f6104
+		summarizeBy: none
+		sourceColumn: ID_Unidade
+
+	column ID_Profissional
+		dataType: string
+		lineageTag: 912cd89f-dea0-58d4-b78e-38183bfc9c90
+		summarizeBy: none
+		sourceColumn: ID_Profissional
+
+	column ID_Procedimento
+		dataType: string
+		lineageTag: cf2c1b53-fcb5-5461-b892-fdab4c434a73
+		summarizeBy: none
+		sourceColumn: ID_Procedimento
+
+	column ID_Convenio
+		dataType: string
+		lineageTag: b7cb1dd7-e3d5-5fd5-83e7-80e0f40b6562
+		summarizeBy: none
+		sourceColumn: ID_Convenio
+
+	column Status_Atendimento
+		dataType: string
+		lineageTag: bbd723d6-aca4-5697-b57e-1cc3b8cac2b3
+		summarizeBy: none
+		sourceColumn: Status_Atendimento
+
+	column Tempo_Espera_Min
+		dataType: int64
+		lineageTag: a21af4bb-3e37-599a-94fb-48a20903ad36
+		summarizeBy: none
+		sourceColumn: Tempo_Espera_Min
+
+	column Duracao_Real_Min
+		dataType: int64
+		lineageTag: fe10cdf7-323e-5cd2-9c48-1c6d0bd1081b
+		summarizeBy: none
+		sourceColumn: Duracao_Real_Min
+
+	column Valor_Tabela
+		dataType: decimal
+		lineageTag: 86d0ede2-49b0-5f62-a7e7-0a2a319d2e06
+		summarizeBy: none
+		sourceColumn: Valor_Tabela
+
+	column Valor_Desconto
+		dataType: decimal
+		lineageTag: 18808353-3c4f-53a2-bde9-6afe1b135f2c
+		summarizeBy: none
+		sourceColumn: Valor_Desconto
+
+	column Valor_Faturado
+		dataType: decimal
+		lineageTag: cdbcf050-2d6c-55a2-9e0d-cf273b386035
+		summarizeBy: none
+		sourceColumn: Valor_Faturado
+
+	column Valor_Glosa
+		dataType: decimal
+		lineageTag: 3c2fe008-0fc1-5adb-bf65-73d756d3e120
+		summarizeBy: none
+		sourceColumn: Valor_Glosa
+
+	column Valor_Recebido
+		dataType: decimal
+		lineageTag: fc2e3ed9-e335-5390-89c1-63f36d6f035f
+		summarizeBy: none
+		sourceColumn: Valor_Recebido
+
+	column Custo_Insumos
+		dataType: decimal
+		lineageTag: ad8ca37c-8dc3-544e-88e2-64a8d246feca
+		summarizeBy: none
+		sourceColumn: Custo_Insumos
+
+	column Valor_Repasse_Profissional
+		dataType: decimal
+		lineageTag: 90247446-66b3-5112-a0f2-d19c4796d997
+		summarizeBy: none
+		sourceColumn: Valor_Repasse_Profissional
+
+	column Margem_Contribuicao
+		dataType: decimal
+		lineageTag: 9d7e251d-d266-5c6c-bffa-fbce46662528
+		summarizeBy: none
+		sourceColumn: Margem_Contribuicao
+
+	column NPS_Nota
+		dataType: int64
+		lineageTag: 12dae137-b266-59e7-ab96-64a41a951c5d
+		summarizeBy: none
+		sourceColumn: NPS_Nota
+
+	column Flag_Periodo_Corte
+		dataType: string
+		lineageTag: 5e4feeb3-f9a3-5d2c-87d6-9e2e02072fd3
+		summarizeBy: none
+		sourceColumn: Flag_Periodo_Corte
+
+	column Data_Vencimento
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 74f2ef45-b83f-55fc-af0d-88abe1727731
+		summarizeBy: none
+		sourceColumn: Data_Vencimento
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Data_Liquidacao
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: be723e26-4ce4-5231-b51a-21f501336d6c
+		summarizeBy: none
+		sourceColumn: Data_Liquidacao
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status_Recebivel
+		dataType: string
+		lineageTag: 8dcde161-ac62-5a81-8eb4-1f746c7a2735
+		summarizeBy: none
+		sourceColumn: Status_Recebivel
+
+	column Dias_Atraso
+		dataType: int64
+		lineageTag: 84c544ca-b081-5176-8f0f-f691df8e5d35
+		summarizeBy: none
+		sourceColumn: Dias_Atraso
+
+	column Faixa_Aging
+		dataType: string
+		lineageTag: 8fa0f5df-f20a-58a8-8ff0-1a99fcb9b04d
+		summarizeBy: none
+		sourceColumn: Faixa_Aging
+
+	column Valor_Em_Aberto
+		dataType: decimal
+		lineageTag: 35ed021d-15bf-5033-8955-6c7fbe6ce043
+		summarizeBy: none
+		sourceColumn: Valor_Em_Aberto
+
+	partition fAtendimentos = m
+		mode: import
+		source =
+				let
+				    Headers = Table.PromoteHeaders(Excel.Workbook(File.Contents(CaminhoFonte), null, true){[Item="fAtendimentos",Kind="Sheet"]}[Data], [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Headers, {"ID_Atendimento", "Data_Agendamento", "Data_Atendimento", "Horario_Agenda", "Turno", "Antecedencia_Dias", "ID_Unidade", "ID_Profissional", "ID_Procedimento", "ID_Convenio", "Status_Atendimento", "Tempo_Espera_Min", "Duracao_Real_Min", "Valor_Tabela", "Valor_Desconto", "Valor_Faturado", "Valor_Glosa", "Valor_Recebido", "Custo_Insumos", "Valor_Repasse_Profissional", "Margem_Contribuicao", "NPS_Nota", "Flag_Periodo_Corte", "Data_Vencimento", "Data_Liquidacao", "Status_Recebivel", "Dias_Atraso", "Faixa_Aging", "Valor_Em_Aberto"})
+				in
+				    Table.TransformColumnTypes(Selected, {{"ID_Atendimento", type text}, {"Data_Agendamento", type date}, {"Data_Atendimento", type date}, {"Horario_Agenda", type text}, {"Turno", type text}, {"Antecedencia_Dias", Int64.Type}, {"ID_Unidade", type text}, {"ID_Profissional", type text}, {"ID_Procedimento", type text}, {"ID_Convenio", type text}, {"Status_Atendimento", type text}, {"Tempo_Espera_Min", Int64.Type}, {"Duracao_Real_Min", Int64.Type}, {"Valor_Tabela", Currency.Type}, {"Valor_Desconto", Currency.Type}, {"Valor_Faturado", Currency.Type}, {"Valor_Glosa", Currency.Type}, {"Valor_Recebido", Currency.Type}, {"Custo_Insumos", Currency.Type}, {"Valor_Repasse_Profissional", Currency.Type}, {"Margem_Contribuicao", Currency.Type}, {"NPS_Nota", Int64.Type}, {"Flag_Periodo_Corte", type text}, {"Data_Vencimento", type date}, {"Data_Liquidacao", type date}, {"Status_Recebivel", type text}, {"Dias_Atraso", Int64.Type}, {"Faixa_Aging", type text}, {"Valor_Em_Aberto", Currency.Type}}, "en-US")

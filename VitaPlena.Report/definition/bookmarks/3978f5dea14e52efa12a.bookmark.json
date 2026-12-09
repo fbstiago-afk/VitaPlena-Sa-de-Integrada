@@ -1,0 +1,28 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Recolher filtros · PageSection02",
+  "name": "3978f5dea14e52efa12a",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true,
+    "targetVisualNames": [
+      "f2f0c41798f75287820c",
+      "124faa8823355f1f89b0",
+      "ae9585c7986f56729cf2"
+    ]
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "PageSection02",
+    "sections": {
+      "PageSection02": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "f2f0c41798f75287820c": {
+            "isHidden": true
+          }
+        }
+      }
+    }
+  }
+}

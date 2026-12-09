@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "55213058ccf758e1971f",
+  "position": {
+    "x": 24,
+    "y": 140,
+    "z": 138,
+    "width": 478,
+    "height": 56,
+    "tabOrder": 138
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Cabecalho HTML"
+                }
+              },
+              "queryRef": "Medidas.Cabecalho HTML",
+              "nativeQueryRef": "Cabecalho HTML"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

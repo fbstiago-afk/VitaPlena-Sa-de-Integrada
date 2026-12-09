@@ -1,0 +1,37 @@
+table Calendario
+	lineageTag: 2b1f1bc1-b801-5d17-9463-c65d6fab762b
+
+	column Data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 56c65c39-c076-5747-96bb-b978009fba59
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Mes
+		dataType: string
+		lineageTag: fe3a645a-5bbd-5a5f-8ec9-e0adadf004c3
+		summarizeBy: none
+		sourceColumn: Mes
+
+	column Dia
+		dataType: string
+		lineageTag: cd4376b8-da71-5d5d-bfc6-73841b48647a
+		summarizeBy: none
+		sourceColumn: Dia
+
+	column Semana
+		dataType: string
+		lineageTag: 123f348d-5311-5974-a9c3-c695de51c99b
+		summarizeBy: none
+		sourceColumn: Semana
+
+	partition Calendario = m
+		mode: import
+		source =
+				let
+				    Datas = List.Dates(#date(2024,12,1), 1126, #duration(1,0,0,0))
+				in
+				    #table(type table [Data=date, Mes=text, Dia=text, Semana=text], List.Transform(Datas, each {_, Date.ToText(_, "yyyy-MM"), Text.From(Date.Day(_)), Date.ToText(_, "ddd", "pt-BR")}))

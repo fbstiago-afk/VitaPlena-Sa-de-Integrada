@@ -1,0 +1,182 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "e20f041f4f4955dcb532",
+  "position": {
+    "x": 24,
+    "y": 320,
+    "z": 320,
+    "width": 605,
+    "height": 346,
+    "tabOrder": 320
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendario"
+                    }
+                  },
+                  "Property": "Semana"
+                }
+              },
+              "queryRef": "Calendario.Semana",
+              "nativeQueryRef": "Semana"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fAtendimentos"
+                    }
+                  },
+                  "Property": "Turno"
+                }
+              },
+              "queryRef": "fAtendimentos.Turno",
+              "nativeQueryRef": "Turno"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "No Show"
+                }
+              },
+              "queryRef": "Medidas.No Show",
+              "nativeQueryRef": "No Show"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Faltas"
+                }
+              },
+              "queryRef": "Medidas.Faltas",
+              "nativeQueryRef": "Faltas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Elegiveis"
+                }
+              },
+              "queryRef": "Medidas.Elegiveis",
+              "nativeQueryRef": "Elegiveis"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'No-show por dia e turno · vermelho acima de 10%'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\", \"data\": {\"name\": \"dataset\"}, \"description\": \"Taxa de no-show por dia da semana e turno. Limiar de alerta de 10%.\", \"width\": \"container\", \"height\": \"container\", \"transform\": [{\"filter\": \"isValid(datum[''No Show''])\"}], \"encoding\": {\"x\": {\"field\": \"Turno\", \"type\": \"nominal\", \"sort\": [\"Manhã\", \"Tarde\", \"Noite\"], \"axis\": {\"title\": null, \"labelAngle\": 0, \"orient\": \"top\"}}, \"y\": {\"field\": \"Semana\", \"type\": \"nominal\", \"sort\": [\"seg\", \"ter\", \"qua\", \"qui\", \"sex\", \"sáb\", \"dom\"], \"axis\": {\"title\": null}}, \"tooltip\": [{\"field\": \"Semana\", \"title\": \"Dia\"}, {\"field\": \"Turno\"}, {\"field\": \"No Show\", \"type\": \"quantitative\", \"format\": \".1%\", \"title\": \"No-show\"}, {\"field\": \"Faltas\", \"type\": \"quantitative\", \"format\": \",.0f\"}, {\"field\": \"Elegiveis\", \"type\": \"quantitative\", \"format\": \",.0f\", \"title\": \"Elegíveis\"}]}, \"layer\": [{\"mark\": {\"type\": \"rect\", \"cornerRadius\": 6, \"stroke\": \"white\", \"strokeWidth\": 2}, \"encoding\": {\"color\": {\"condition\": {\"test\": \"datum[''No Show''] > 0.10\", \"value\": \"#FECACA\"}, \"value\": \"#CDEFEA\"}}}, {\"mark\": {\"type\": \"text\", \"fontSize\": 14, \"fontWeight\": 600, \"color\": \"#162B3F\"}, \"encoding\": {\"text\": {\"field\": \"No Show\", \"type\": \"quantitative\", \"format\": \".0%\"}}}]}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+table pParametros
+	lineageTag: 2b1564fa-9f62-54b2-89da-9963a8b66df4
+
+	column Parametro
+		dataType: string
+		lineageTag: be9fe786-bd6e-5c26-912d-a496348cb3ce
+		summarizeBy: none
+		sourceColumn: Parametro
+
+	column Valor
+		dataType: string
+		lineageTag: 44c9d3ec-c456-5d25-ab9e-4ab211101f97
+		summarizeBy: none
+		sourceColumn: Valor
+
+	column Tipo
+		dataType: string
+		lineageTag: 723974d6-44b8-55cf-8b05-9cc1f4fd0b85
+		summarizeBy: none
+		sourceColumn: Tipo
+
+	column Descricao
+		dataType: string
+		lineageTag: f621a035-93ae-5bb4-9e86-0bf44116bd20
+		summarizeBy: none
+		sourceColumn: Descricao
+
+	partition pParametros = m
+		mode: import
+		source =
+				let
+				    Headers = Table.PromoteHeaders(Excel.Workbook(File.Contents(CaminhoFonte), null, true){[Item="pParametros",Kind="Sheet"]}[Data], [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Headers, {"Parametro", "Valor", "Tipo", "Descricao"})
+				in
+				    Table.TransformColumnTypes(Selected, {{"Parametro", type text}, {"Valor", type text}, {"Tipo", type text}, {"Descricao", type text}}, "en-US")

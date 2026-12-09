@@ -1,0 +1,12 @@
+table ConversaoVaga
+	lineageTag: 973820fe-757b-45cc-9fe0-94696785d8f9
+
+	column Percentual
+		dataType: int64
+		lineageTag: 555a94e7-2727-4fce-9a79-89ae6b0beb60
+		summarizeBy: none
+		sourceColumn: Percentual
+
+	partition ConversaoVaga = m
+		mode: import
+		source = #table(type table [Percentual=Int64.Type], List.Transform({0,25,50,75,100}, each {_}))

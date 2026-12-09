@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "e21f37a54e9350aa85d2",
+  "position": {
+    "x": 32,
+    "y": 185,
+    "z": 185,
+    "width": 745,
+    "height": 95,
+    "tabOrder": 185
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "VitaPlena Saúde Integrada",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "43pt",
+                      "color": "#0F3D5E"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "VitaPlena"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "16f5ae2c-82c9-4cf6-9f0e-9019f7136267"
+  }
+}

@@ -1,0 +1,6 @@
+role Unidade_Cambui
+	modelPermission: read
+
+	tablePermission dUnidades = dUnidades[ID_Unidade] = "UNI-01"
+
+	annotation PBI_Id = aa4e0e040a64406bba9662ac6e924867

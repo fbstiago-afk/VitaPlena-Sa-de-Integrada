@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "bf48589aaf3e5ae4a627",
+  "position": {
+    "x": 328,
+    "y": 0,
+    "z": 1,
+    "width": 320,
+    "height": 58,
+    "tabOrder": 138
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dUnidades"
+                    }
+                  },
+                  "Property": "Nome_Unidade"
+                }
+              },
+              "queryRef": "dUnidades.Nome_Unidade",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "parentGroupName": "90827d8a89b65df3a101"
+}

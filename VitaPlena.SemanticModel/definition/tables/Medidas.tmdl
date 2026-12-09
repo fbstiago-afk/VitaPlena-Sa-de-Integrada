@@ -1,0 +1,247 @@
+table Medidas
+	lineageTag: 58f1d0ef-7604-5ed6-ac47-c7efb676a3f5
+
+	/// Data de fechamento em pParametros.
+	measure 'Data Corte Oficial' = DATEVALUE(LOOKUPVALUE(pParametros[Valor], pParametros[Parametro], "Data_Corte_Oficial"))
+		formatString: dd/MM/yyyy
+		displayFolder: 04 Auditoria e Governanca
+		lineageTag: 27c788da-c988-56e6-b3e9-c2e96983261b
+
+	/// Soma de Valor_Faturado em realizados até o corte.
+	measure 'Faturamento Bruto' = VAR Corte = [Data Corte Oficial] RETURN CALCULATE(SUM(fAtendimentos[Valor_Faturado]), KEEPFILTERS(fAtendimentos[Status_Atendimento] = "Realizado"), KEEPFILTERS(fAtendimentos[Data_Atendimento] <= Corte))
+		formatString: #,0
+		displayFolder: 01 KPIs Financeiros
+		lineageTag: 4b83acb9-c3ee-53e3-b39f-364981128d68
+
+	/// Soma de Valor_Glosa em realizados até o corte.
+	measure Glosas = VAR Corte = [Data Corte Oficial] RETURN CALCULATE(SUM(fAtendimentos[Valor_Glosa]), KEEPFILTERS(fAtendimentos[Status_Atendimento] = "Realizado"), KEEPFILTERS(fAtendimentos[Data_Atendimento] <= Corte))
+		formatString: #,0
+		displayFolder: 01 KPIs Financeiros
+		lineageTag: e02e6815-1412-5755-9e02-b14b68e8a786
+
+	/// Soma de Valor_Recebido em realizados até o corte.
+	measure 'Receita Liquida' = VAR Corte = [Data Corte Oficial] RETURN CALCULATE(SUM(fAtendimentos[Valor_Recebido]), KEEPFILTERS(fAtendimentos[Status_Atendimento] = "Realizado"), KEEPFILTERS(fAtendimentos[Data_Atendimento] <= Corte))
+		formatString: #,0
+		displayFolder: 01 KPIs Financeiros
+		lineageTag: 9cedb88c-4e70-584f-a2d2-c5d37d6d5cbf
+
+	/// Soma de Custo_Insumos em realizados até o corte.
+	measure Insumos = VAR Corte = [Data Corte Oficial] RETURN CALCULATE(SUM(fAtendimentos[Custo_Insumos]), KEEPFILTERS(fAtendimentos[Status_Atendimento] = "Realizado"), KEEPFILTERS(fAtendimentos[Data_Atendimento] <= Corte))
+		formatString: #,0
+		displayFolder: 01 KPIs Financeiros
+		lineageTag: b3fa6a08-b5df-55f1-b6c0-cf394db57663
+
+	/// Soma de Valor_Repasse_Profissional em realizados até o corte.
+	measure Repasse = VAR Corte = [Data Corte Oficial] RETURN CALCULATE(SUM(fAtendimentos[Valor_Repasse_Profissional]), KEEPFILTERS(fAtendimentos[Status_Atendimento] = "Realizado"), KEEPFILTERS(fAtendimentos[Data_Atendimento] <= Corte))
+		formatString: #,0
+		displayFolder: 01 KPIs Financeiros
+		lineageTag: 2efb88bc-1257-58f1-89fd-9b0d64e48ead
+
+	/// Soma de Margem_Contribuicao em realizados até o corte.
+	measure Margem = VAR Corte = [Data Corte Oficial] RETURN CALCULATE(SUM(fAtendimentos[Margem_Contribuicao]), KEEPFILTERS(fAtendimentos[Status_Atendimento] = "Realizado"), KEEPFILTERS(fAtendimentos[Data_Atendimento] <= Corte))
+		formatString: #,0
+		displayFolder: 01 KPIs Financeiros
+		lineageTag: e474443a-c467-5a08-a7ac-6a85b0a8add7
+
+	/// Soma de Valor_Em_Aberto em realizados até o corte.
+	measure 'Saldo Aberto' = VAR Corte = [Data Corte Oficial] RETURN CALCULATE(SUM(fAtendimentos[Valor_Em_Aberto]), KEEPFILTERS(fAtendimentos[Status_Atendimento] = "Realizado"), KEEPFILTERS(fAtendimentos[Data_Atendimento] <= Corte))
+		formatString: #,0
+		displayFolder: 03 Recebiveis e Aging
+		lineageTag: 056c6b27-466c-5c3d-9a16-55af0896aaa2
+
+	/// Contagem com status Realizado até o corte.
+	measure Realizados = VAR Corte = [Data Corte Oficial] RETURN CALCULATE(COUNTROWS(fAtendimentos), KEEPFILTERS(fAtendimentos[Status_Atendimento] = "Realizado"), KEEPFILTERS(fAtendimentos[Data_Atendimento] <= Corte))
+		formatString: #,0
+		displayFolder: 02 Eficiencia de Agenda
+		lineageTag: c5ae961f-a9ce-562c-b70b-9c3372ce3199
+
+	/// Contagem com status No-Show até o corte.
+	measure Faltas = VAR Corte = [Data Corte Oficial] RETURN CALCULATE(COUNTROWS(fAtendimentos), KEEPFILTERS(fAtendimentos[Status_Atendimento] = "No-Show"), KEEPFILTERS(fAtendimentos[Data_Atendimento] <= Corte))
+		formatString: #,0
+		displayFolder: 02 Eficiencia de Agenda
+		lineageTag: 55f79288-f32d-5be0-b3a0-3b81d94e7caf
+
+	/// Realizados mais faltas.
+	measure Elegiveis = [Realizados]+[Faltas]
+		formatString: #,0
+		displayFolder: 02 Eficiencia de Agenda
+		lineageTag: 92cfeb4b-9da4-5a21-9ace-f1ea96c71c48
+
+	/// Faltas sobre realizados mais faltas.
+	measure 'No Show' = DIVIDE([Faltas],[Elegiveis])
+		formatString: 0%
+		displayFolder: 02 Eficiencia de Agenda
+		lineageTag: 54a7943a-bdae-5c41-8072-9278887d6a6b
+
+	/// Capacidade mensal até o corte.
+	measure Slots = CALCULATE(SUM(fCapacidade_Agenda[Slots_Disponiveis_Ate_Corte]), TREATAS(VALUES(Calendario[Mes]), fCapacidade_Agenda[Ano_Mes]))
+		formatString: #,0
+		displayFolder: 02 Eficiencia de Agenda
+		lineageTag: 6a345a8c-fccb-58a1-ba13-d670e1d785af
+
+	/// Capacidade mensal até o corte.
+	measure Horas = CALCULATE(SUM(fCapacidade_Agenda[Horas_Disponiveis_Ate_Corte]), TREATAS(VALUES(Calendario[Mes]), fCapacidade_Agenda[Ano_Mes]))
+		formatString: #,0
+		displayFolder: 02 Eficiencia de Agenda
+		lineageTag: e39db92e-fa05-58aa-85a3-d76b7654c1e6
+
+	/// Disponível em competências completas ou no fechamento oficial. Capacidade sem granularidade diária ou por pagador/procedimento.
+	measure 'Ocupacao Efetiva' = IF(NOT (ISFILTERED(Calendario[Data]) || ISFILTERED(Calendario[Dia]) || ISFILTERED(Calendario[Semana]) || ISCROSSFILTERED(dConvenios) || ISCROSSFILTERED(dProcedimentos) || ISFILTERED(fAtendimentos)), DIVIDE([Realizados],[Slots]))
+		formatString: 0%
+		displayFolder: 02 Eficiencia de Agenda
+		lineageTag: 5c031bef-b2df-5670-a018-90773928248d
+
+	/// Disponível em competências completas ou no fechamento oficial. Capacidade sem granularidade diária ou por pagador/procedimento.
+	measure 'Ocupacao Agendada' = IF(NOT (ISFILTERED(Calendario[Data]) || ISFILTERED(Calendario[Dia]) || ISFILTERED(Calendario[Semana]) || ISCROSSFILTERED(dConvenios) || ISCROSSFILTERED(dProcedimentos) || ISFILTERED(fAtendimentos)), DIVIDE([Elegiveis],[Slots]))
+		formatString: 0%
+		displayFolder: 02 Eficiencia de Agenda
+		lineageTag: c292d437-f366-5a42-b0b8-e23fa9cdd9c2
+
+	/// Disponível em competências completas ou no fechamento oficial. Capacidade sem granularidade diária ou por pagador/procedimento.
+	measure 'Utilizacao Horas' = IF(NOT (ISFILTERED(Calendario[Data]) || ISFILTERED(Calendario[Dia]) || ISFILTERED(Calendario[Semana]) || ISCROSSFILTERED(dConvenios) || ISCROSSFILTERED(dProcedimentos) || ISFILTERED(fAtendimentos)), DIVIDE([Minutos Realizados],[Horas]*60))
+		formatString: 0%
+		displayFolder: 02 Eficiencia de Agenda
+		lineageTag: 8141d57d-a482-5100-98ce-9daf9b0a9927
+
+	/// Duração realizada em minutos.
+	measure 'Minutos Realizados' = VAR Corte = [Data Corte Oficial] RETURN CALCULATE(SUM(fAtendimentos[Duracao_Real_Min]), KEEPFILTERS(fAtendimentos[Status_Atendimento] = "Realizado"), KEEPFILTERS(fAtendimentos[Data_Atendimento] <= Corte))
+		formatString: #,0
+		displayFolder: 02 Eficiencia de Agenda
+		lineageTag: f73f0979-f2fb-5460-a9e6-7ce78153e756
+
+	/// Meta mensal proporcional ao corte.
+	measure 'Meta Faturamento' = IF(NOT (ISFILTERED(Calendario[Data]) || ISFILTERED(Calendario[Dia]) || ISFILTERED(Calendario[Semana]) || ISCROSSFILTERED(dConvenios) || ISCROSSFILTERED(dProcedimentos) || ISFILTERED(fAtendimentos) || ISCROSSFILTERED(dProfissionais)), CALCULATE(SUM(fMetas[Meta_Faturamento_Ate_Corte]), TREATAS(VALUES(Calendario[Mes]), fMetas[Ano_Mes])))
+		formatString: #,0
+		displayFolder: 01 KPIs Financeiros
+		lineageTag: 680a802b-6dc1-5e88-8225-988a05783f01
+
+	/// Custo fixo alocado proporcional ao corte.
+	measure 'Custo Fixo' = IF(NOT (ISFILTERED(Calendario[Data]) || ISFILTERED(Calendario[Dia]) || ISFILTERED(Calendario[Semana]) || ISCROSSFILTERED(dConvenios) || ISCROSSFILTERED(dProcedimentos) || ISFILTERED(fAtendimentos)), CALCULATE(SUMX(fCapacidade_Agenda,fCapacidade_Agenda[Custo_Fixo_Alocado]*fCapacidade_Agenda[Fator_Corte_Mes]), TREATAS(VALUES(Calendario[Mes]), fCapacidade_Agenda[Ano_Mes])))
+		formatString: #,0
+		displayFolder: 01 KPIs Financeiros
+		lineageTag: 932abf1c-4213-56a1-8859-b2ec4d68f9b5
+
+	/// Margem menos custo fixo alocado.
+	measure 'Resultado Operacional' = IF(NOT ISBLANK([Custo Fixo]), [Margem] - [Custo Fixo])
+		formatString: #,0
+		displayFolder: 01 KPIs Financeiros
+		lineageTag: aca91e84-5bf5-5678-a74b-f6c46517f81f
+
+	/// Margem sobre o líquido contratado.
+	measure 'Margem Percentual' = DIVIDE([Margem],[Receita Liquida])
+		formatString: 0%
+		displayFolder: 01 KPIs Financeiros
+		lineageTag: be36c5b4-fa52-5e51-89b4-15d96b724faa
+
+	/// Glosa sobre faturamento do recorte.
+	measure 'Taxa Glosa' = DIVIDE([Glosas],[Faturamento Bruto])
+		formatString: 0.0%
+		displayFolder: 03 Recebiveis e Aging
+		lineageTag: 84beecab-af58-5297-a74c-b90d18b558c5
+
+	/// Principal aberto com vencimento anterior ao corte.
+	measure Vencidos = VAR Corte = [Data Corte Oficial] RETURN CALCULATE([Saldo Aberto], KEEPFILTERS(fAtendimentos[Data_Vencimento] < Corte), KEEPFILTERS(fAtendimentos[Data_Vencimento] <> BLANK()))
+		formatString: #,0
+		displayFolder: 03 Recebiveis e Aging
+		lineageTag: 275aa767-9397-5af0-ad15-919296463b39
+
+	/// Valor de recursos resolvidos até o corte.
+	measure Recuperado = VAR Corte = [Data Corte Oficial] RETURN CALCULATE(SUM(fEventos_Glosa[Valor_Recuperado]), KEEPFILTERS(fEventos_Glosa[Data_Resolucao_Recurso] <= Corte), KEEPFILTERS(fEventos_Glosa[Data_Resolucao_Recurso] <> BLANK()))
+		formatString: #,0
+		displayFolder: 03 Recebiveis e Aging
+		lineageTag: fd320658-035d-5190-8879-adf782279758
+
+	/// Valor glosado em eventos até o corte.
+	measure 'Glosado Eventos' = VAR Corte = [Data Corte Oficial] RETURN CALCULATE(SUM(fEventos_Glosa[Valor_Glosado]), KEEPFILTERS(fEventos_Glosa[Data_Glosa] <= Corte))
+		formatString: #,0
+		displayFolder: 03 Recebiveis e Aging
+		lineageTag: b964d20f-c9ae-501f-aa80-5ca4c02c74f6
+
+	/// Recuperado sobre glosado nos eventos.
+	measure Recuperacao = DIVIDE([Recuperado],[Glosado Eventos])
+		formatString: 0%
+		displayFolder: 03 Recebiveis e Aging
+		lineageTag: 821d6c12-97eb-5f14-b8b1-6048ac7bcf1c
+
+	/// Valor de tabela de agendamentos após o corte.
+	measure Backlog = VAR Corte = [Data Corte Oficial] RETURN CALCULATE(SUM(fAtendimentos[Valor_Tabela]), KEEPFILTERS(fAtendimentos[Data_Atendimento] > Corte), KEEPFILTERS(fAtendimentos[Status_Atendimento] = "Agendado"))
+		formatString: #,0
+		displayFolder: 01 KPIs Financeiros
+		lineageTag: ace610b9-4511-5247-9e04-51014e5af61d
+
+	/// Minutos de espera dos realizados.
+	measure 'Espera Media' = VAR Corte = [Data Corte Oficial] RETURN CALCULATE(AVERAGE(fAtendimentos[Tempo_Espera_Min]), KEEPFILTERS(fAtendimentos[Status_Atendimento] = "Realizado"), KEEPFILTERS(fAtendimentos[Data_Atendimento] <= Corte))
+		formatString: #,0
+		displayFolder: 02 Eficiencia de Agenda
+		lineageTag: e1489f3f-57ea-5bba-b570-45484b50f483
+
+	/// Notas válidas de 0 a 10.
+	measure 'Respostas NPS' = CALCULATE(VAR Corte = [Data Corte Oficial] RETURN CALCULATE(COUNT(fAtendimentos[NPS_Nota]), KEEPFILTERS(fAtendimentos[Status_Atendimento] = "Realizado"), KEEPFILTERS(fAtendimentos[Data_Atendimento] <= Corte)), KEEPFILTERS(fAtendimentos[NPS_Nota]>=0), KEEPFILTERS(fAtendimentos[NPS_Nota]<=10))
+		formatString: #,0
+		displayFolder: 02 Eficiencia de Agenda
+		lineageTag: 79b434c2-12d2-57e5-9838-fd7ae3c207fa
+
+	/// Promotores menos detratores sobre respostas válidas × 100.
+	measure NPS = 100 * DIVIDE(CALCULATE([Respostas NPS], KEEPFILTERS(fAtendimentos[NPS_Nota]>=9)) - CALCULATE([Respostas NPS], KEEPFILTERS(fAtendimentos[NPS_Nota]<=6)),[Respostas NPS])
+		formatString: #,0
+		displayFolder: 02 Eficiencia de Agenda
+		lineageTag: 7399f349-4fb9-5b84-a41b-ee7c3e82bd34
+
+	/// Potencial teórico limitado às faltas registradas.
+	measure 'Faltas Evitadas' = MIN([Faltas], ROUNDDOWN([Elegiveis]*SELECTEDVALUE(Cenario[Reducao],0)/100,0))
+		formatString: #,0
+		displayFolder: 02 Eficiencia de Agenda
+		lineageTag: 01c27d11-6d42-5d37-87ec-f8b257987cb0
+
+	/// Alerta calculado por regra DAX. Evidência na aba Agenda.
+	measure 'Alerta Agenda' = VAR Taxa = [No Show] RETURN IF(ISBLANK(Taxa),"Sem base elegível",IF(Taxa>0.10,"Acima do teto","Dentro do teto") & " | Faltas: " & FORMAT([Faltas],"#,0") & " | Elegíveis: " & FORMAT([Elegiveis],"#,0") & " | Teto: 10%")
+		displayFolder: 04 Auditoria e Governanca
+		lineageTag: c26b57d6-97f8-5149-9698-6a82c5c5bcb8
+
+	/// Resumo das seleções e data oficial.
+	measure 'Resumo Filtros' = "Unidades: " & COUNTROWS(VALUES(dUnidades[ID_Unidade])) & " | Pagadores: " & COUNTROWS(VALUES(dConvenios[ID_Convenio])) & " | Corte: " & FORMAT([Data Corte Oficial],"dd/MM/yyyy")
+		displayFolder: 04 Auditoria e Governanca
+		lineageTag: 22a560cf-12d5-507a-bc16-565b875fdbbd
+
+	/// Dias do atendimento à liquidação, ponderados pelo valor recebido.
+	measure 'Prazo Liquidacao' = VAR Corte = [Data Corte Oficial] VAR Pagos = FILTER(fAtendimentos, fAtendimentos[Status_Atendimento] = "Realizado" && fAtendimentos[Data_Liquidacao] <> BLANK() && fAtendimentos[Data_Liquidacao] <= Corte && fAtendimentos[Data_Atendimento] <= fAtendimentos[Data_Liquidacao]) RETURN DIVIDE(SUMX(Pagos, fAtendimentos[Valor_Recebido] * DATEDIFF(fAtendimentos[Data_Atendimento], fAtendimentos[Data_Liquidacao], DAY)), SUMX(Pagos, fAtendimentos[Valor_Recebido]))
+		formatString: #,0
+		displayFolder: 03 Recebiveis e Aging
+		lineageTag: ed3b184a-4951-4d24-8e12-623665f0ac8e
+
+	/// Estimativa calculada com a conversão selecionada e margem média por realizado.
+	measure 'Margem Potencial' = VAR Conversao = SELECTEDVALUE(ConversaoVaga[Percentual],0) RETURN [Faltas Evitadas] * DIVIDE(Conversao,100) * DIVIDE([Margem],[Realizados])
+		formatString: #,0
+		displayFolder: 02 Eficiencia de Agenda
+		lineageTag: 77333ff5-b860-4e5f-8c52-7679a51bb2fd
+
+	/// Resumo dinâmico da unidade, período e corte oficial.
+	measure 'Cabecalho HTML' = VAR Unidade = SELECTEDVALUE(dUnidades[Nome_Unidade], FORMAT(COUNTROWS(VALUES(dUnidades[ID_Unidade])), "0") & " unidades") VAR Periodo = IF(ISFILTERED(Calendario[Mes]), CONCATENATEX(VALUES(Calendario[Mes]), Calendario[Mes], " · ", Calendario[Mes], ASC), "Todos os meses") VAR Conteudo = Unidade & " | " & Periodo & " | Corte: " & FORMAT([Data Corte Oficial], "dd/MM/yyyy") VAR Seguro = SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(Conteudo, "&", "&amp;"), "<", "&lt;"), ">", "&gt;") RETURN "<div style='font:600 14px Segoe UI;color:#0F3D5E;background:#E9F5F4;border-radius:8px;padding:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>" & Seguro & "</div>"
+		displayFolder: 04 Auditoria e Governanca
+		lineageTag: 4f9a513e-889b-42ad-96d3-d245726cbe14
+
+	/// Fluxo por competência. Espessuras proporcionais ao faturamento e nós reconciliados. Consulte a matriz quando houver resultado negativo.
+	measure 'Fluxo DRE HTML' = VAR Bruto = [Faturamento Bruto] VAR Deducao = [Glosas] VAR Liquido = [Receita Liquida] VAR Variavel = [Insumos] + [Repasse] VAR Contrib = [Margem] VAR Fixo = [Custo Fixo] VAR Resultado = [Resultado Operacional] VAR Valido = Bruto > 0 && NOT ISBLANK(Fixo) && MIN(MIN(Deducao, Variavel), MIN(Fixo, Resultado)) >= 0 && ABS(Bruto - Deducao - Liquido) < 0.05 && ABS(Liquido - Variavel - Contrib) < 0.05 && ABS(Contrib - Fixo - Resultado) < 0.05 VAR H = DIVIDE(100, Bruto) VAR Arestas = UNION(ROW("X1",15,"X2",115,"Y1",20,"Y2",20,"Valor",Liquido,"Cor","#0F9D92"), ROW("X1",15,"X2",115,"Y1",20+Liquido*H,"Y2",145,"Valor",Deducao,"Cor","#D97706"), ROW("X1",115,"X2",215,"Y1",20,"Y2",20,"Valor",Contrib,"Cor","#0F9D92"), ROW("X1",115,"X2",215,"Y1",20+Contrib*H,"Y2",145,"Valor",Variavel,"Cor","#64748B"), ROW("X1",215,"X2",315,"Y1",20,"Y2",20,"Valor",Resultado,"Cor","#0F9D92"), ROW("X1",215,"X2",315,"Y1",20+Resultado*H,"Y2",145,"Valor",Fixo,"Cor","#64748B")) VAR Fitas = CONCATENATEX(FILTER(Arestas,[Valor]>0), VAR X1 = FORMAT([X1],"0","en-US") VAR X2 = FORMAT([X2],"0","en-US") VAR Meio = FORMAT(DIVIDE([X1]+[X2],2),"0","en-US") VAR Y1 = FORMAT([Y1]+[Valor]*H/2,"0.00","en-US") VAR Y2 = FORMAT([Y2]+[Valor]*H/2,"0.00","en-US") RETURN "<path fill='none' stroke='" & [Cor] & "' stroke-opacity='0.82' stroke-width='" & FORMAT([Valor]*H,"0.00","en-US") & "' d='M " & X1 & " " & Y1 & " C " & Meio & " " & Y1 & " " & Meio & " " & Y2 & " " & X2 & " " & Y2 & "'><title>R$ " & FORMAT([Valor],"#,0") & "</title></path>","") RETURN IF(Valido,"<svg viewBox='0 0 345 215' width='100%' height='100%' role='img' aria-label='Fluxo reconciliado do faturamento ao resultado'><g font-size='9' font-family='Segoe UI' fill='#162B3F'><text x='15' y='13'>Bruto</text><text x='105' y='13'>Líquido</text><text x='199' y='13'>Margem</text><text x='290' y='13'>Resultado</text>" & Fitas & "<text x='94' y='154'>Glosas</text><text x='180' y='169'>Insumos + repasse</text><text x='285' y='200'>Fixos</text></g></svg>","<p style='font-family:Segoe UI'>Fluxo indisponível para este recorte. Consulte a DRE: resultado negativo, base vazia ou divergência de reconciliação.</p>")
+		displayFolder: 01 KPIs Financeiros
+		lineageTag: 39c21ba9-884d-4e68-b772-bd080edb6d86
+
+	/// Compara no-show, ocupação e glosa de convênios com as metas oficiais. Cor vermelha indica desvio.
+	measure 'Alertas Executivo HTML' = VAR Ocup = [Ocupacao Efetiva] VAR Falta = [No Show] VAR Glosa = CALCULATE([Taxa Glosa],KEEPFILTERS(dConvenios[Modalidade]="Convênio")) VAR Azul = "#0F3D5E" VAR Vermelho = "#B91C1C" VAR CorO = IF(NOT ISBLANK(Ocup) && Ocup < 0.8,Vermelho,Azul) VAR CorF = IF(NOT ISBLANK(Falta) && Falta > 0.10,Vermelho,Azul) VAR CorG = IF(NOT ISBLANK(Glosa) && Glosa > 0.025,Vermelho,Azul) RETURN "<div style='font:600 12px Segoe UI;padding:9px 10px;background:#fff;border-radius:8px;line-height:1.5'><span style='color:" & CorF & "'>No-show " & IF(ISBLANK(Falta),"—",FORMAT(Falta,"0.0%")) & " / teto 10%</span> · <span style='color:" & CorO & "'>Ocupação " & IF(ISBLANK(Ocup),"—",FORMAT(Ocup,"0.0%")) & " / piso 80%</span> · <span style='color:" & CorG & "'>Glosa convênios " & IF(ISBLANK(Glosa),"—",FORMAT(Glosa,"0.0%")) & " / teto 2,5%</span><br><span style='font-weight:400;color:#52677A'>Regras DAX · " & FORMAT(COALESCE([Faltas],0),"#,0") & " faltas em " & FORMAT(COALESCE([Elegiveis],0),"#,0") & " agendamentos elegíveis</span></div>"
+		displayFolder: 04 Auditoria e Governanca
+		lineageTag: a0a596e7-908f-45a5-82c7-da866d9b7de1
+
+	/// Valor inteiro em reais, atingimento da meta elegível e evolução mensal no contexto selecionado.
+	measure 'Card Faturamento HTML' = VAR Fat = [Faturamento Bruto] VAR Meta = [Meta Faturamento] VAR Serie = FILTER(ADDCOLUMNS(VALUES(Calendario[Mes]), "__Valor", CALCULATE([Faturamento Bruto])), NOT ISBLANK([__Valor])) VAR N = COUNTROWS(Serie) VAR Pico = MAXX(Serie,[__Valor]) VAR Pontos = CONCATENATEX(Serie,VAR Mes = Calendario[Mes] VAR Indice = COUNTROWS(FILTER(Serie,Calendario[Mes]<=Mes))-1 RETURN FORMAT(4 + 132*DIVIDE(Indice,N-1,0),"0.0","en-US") & "," & FORMAT(24-20*DIVIDE([__Valor],Pico,0),"0.0","en-US")," ",Calendario[Mes],ASC) VAR Cor = IF(NOT ISBLANK(Meta) && Fat<Meta,"#B91C1C","#0F3D5E") RETURN "<div style='font:600 12px Segoe UI;padding:6px 8px;color:#0F3D5E;background:#fff;border-radius:8px'>Faturamento bruto<br><strong style='font-size:19px;color:" & Cor & "'>" & IF(ISBLANK(Fat),"—","R$ " & FORMAT(Fat,"#,0")) & "</strong><br>" & IF(N>1,"<svg width='140' height='25' viewBox='0 0 140 25' role='img' aria-label='Tendência mensal de faturamento'><polyline fill='none' stroke='#0F9D92' stroke-width='2' points='" & Pontos & "'/></svg>","") & IF(ISBLANK(Meta),""," <span style='font-size:10px'>" & FORMAT(DIVIDE(Fat,Meta),"0%") & " da meta</span>") & "</div>"
+		displayFolder: 01 KPIs Financeiros
+		lineageTag: d8a9dd06-0078-4e32-a233-d7d2a3e7d24b
+
+	column Auxiliar
+		dataType: int64
+		isHidden
+		lineageTag: 4f0b2928-ecd8-4196-9144-8db4088fec29
+		summarizeBy: none
+		sourceColumn: Auxiliar
+
+	partition Medidas = m
+		mode: import
+		source = #table(type table [Auxiliar=Int64.Type], {{1}})

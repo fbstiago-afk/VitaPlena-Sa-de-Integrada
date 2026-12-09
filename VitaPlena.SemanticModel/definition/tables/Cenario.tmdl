@@ -1,0 +1,12 @@
+table Cenario
+	lineageTag: ed8620bd-b753-50f9-b341-0e6629052f4d
+
+	column Reducao
+		dataType: int64
+		lineageTag: a9308adf-5d0c-5be2-a26c-c581e64eb13b
+		summarizeBy: none
+		sourceColumn: Reducao
+
+	partition Cenario = m
+		mode: import
+		source = #table(type table [Reducao=Int64.Type], List.Transform({0..5}, each {_}))

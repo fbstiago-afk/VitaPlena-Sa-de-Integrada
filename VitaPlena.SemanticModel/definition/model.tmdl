@@ -1,0 +1,31 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["pParametros","fAtendimentos","fEventos_Glosa","fCapacidade_Agenda","fMetas","dUnidades","dProfissionais","dProcedimentos","dConvenios","Calendario","Cenario","Medidas","ConversaoVaga","CaminhoFonte"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table pParametros
+ref table fAtendimentos
+ref table fEventos_Glosa
+ref table fCapacidade_Agenda
+ref table fMetas
+ref table dUnidades
+ref table dProfissionais
+ref table dProcedimentos
+ref table dConvenios
+ref table Calendario
+ref table Cenario
+ref table Medidas
+ref table ConversaoVaga
+
+ref role Unidade_Cambui
+ref role Unidade_Jardins
+ref role Unidade_Ribeirao

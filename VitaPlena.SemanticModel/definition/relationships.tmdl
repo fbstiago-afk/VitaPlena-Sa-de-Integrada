@@ -1,0 +1,43 @@
+relationship 14329bdd-6b20-534e-a82a-9740fd4f6104
+	fromColumn: fAtendimentos.ID_Unidade
+	toColumn: dUnidades.ID_Unidade
+
+relationship 912cd89f-dea0-58d4-b78e-38183bfc9c90
+	fromColumn: fAtendimentos.ID_Profissional
+	toColumn: dProfissionais.ID_Profissional
+
+relationship cf2c1b53-fcb5-5461-b892-fdab4c434a73
+	fromColumn: fAtendimentos.ID_Procedimento
+	toColumn: dProcedimentos.ID_Procedimento
+
+relationship b7cb1dd7-e3d5-5fd5-83e7-80e0f40b6562
+	fromColumn: fAtendimentos.ID_Convenio
+	toColumn: dConvenios.ID_Convenio
+
+relationship 8433af76-8ab9-51c2-9a45-c59b3a869e1e
+	fromColumn: fAtendimentos.Data_Atendimento
+	toColumn: Calendario.Data
+
+relationship 67478e31-d301-5a4c-b7c3-99c10603b370
+	fromColumn: fCapacidade_Agenda.ID_Unidade
+	toColumn: dUnidades.ID_Unidade
+
+relationship 149d1c96-4e9a-5bc7-84ef-2ed6c1e34bf7
+	fromColumn: fCapacidade_Agenda.ID_Profissional
+	toColumn: dProfissionais.ID_Profissional
+
+relationship 8807fb88-6e0f-5585-a4e6-99b8d90ede9e
+	fromColumn: fMetas.ID_Unidade
+	toColumn: dUnidades.ID_Unidade
+
+relationship 67806362-a639-592e-9cdc-f1b531d8d78a
+	fromColumn: fEventos_Glosa.ID_Unidade
+	toColumn: dUnidades.ID_Unidade
+
+relationship 7b5f52e4-b767-5c59-ac03-e62d15898f98
+	fromColumn: fEventos_Glosa.ID_Convenio
+	toColumn: dConvenios.ID_Convenio
+
+relationship 17d7dee4-05e8-5bcd-8201-a6a38d8f88d3
+	fromColumn: fEventos_Glosa.Data_Atendimento
+	toColumn: Calendario.Data

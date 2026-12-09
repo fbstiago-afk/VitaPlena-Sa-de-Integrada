@@ -1,0 +1,101 @@
+table fEventos_Glosa
+	lineageTag: 09103343-0e72-570c-a62f-0c17b1f55879
+
+	column ID_Evento_Glosa
+		dataType: string
+		lineageTag: 65ae9726-961f-5444-8af2-797b83694103
+		summarizeBy: none
+		sourceColumn: ID_Evento_Glosa
+
+	column ID_Atendimento
+		dataType: string
+		lineageTag: 65ab195d-dd61-58e0-af90-bfcffcf935f5
+		summarizeBy: none
+		sourceColumn: ID_Atendimento
+
+	column ID_Unidade
+		dataType: string
+		lineageTag: 67806362-a639-592e-9cdc-f1b531d8d78a
+		summarizeBy: none
+		sourceColumn: ID_Unidade
+
+	column ID_Convenio
+		dataType: string
+		lineageTag: 7b5f52e4-b767-5c59-ac03-e62d15898f98
+		summarizeBy: none
+		sourceColumn: ID_Convenio
+
+	column Data_Atendimento
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 17d7dee4-05e8-5bcd-8201-a6a38d8f88d3
+		summarizeBy: none
+		sourceColumn: Data_Atendimento
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Data_Glosa
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 83259a64-4346-53f9-8c94-615d82be424d
+		summarizeBy: none
+		sourceColumn: Data_Glosa
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Motivo_Glosa
+		dataType: string
+		lineageTag: 24bbb160-a1ee-561a-8c59-b524c864a3cf
+		summarizeBy: none
+		sourceColumn: Motivo_Glosa
+
+	column Valor_Glosado
+		dataType: decimal
+		lineageTag: c3a17456-ec68-5abd-a011-c8f44816483d
+		summarizeBy: none
+		sourceColumn: Valor_Glosado
+
+	column Data_Abertura_Recurso
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 7149ccff-0e40-5350-a7d2-d0c91cf193bf
+		summarizeBy: none
+		sourceColumn: Data_Abertura_Recurso
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Data_Resolucao_Recurso
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: b8c74269-458d-5f39-a4fd-67fcb08e1e41
+		summarizeBy: none
+		sourceColumn: Data_Resolucao_Recurso
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status_Recurso
+		dataType: string
+		lineageTag: 7643a048-b155-5fe7-a952-73245ed4f29c
+		summarizeBy: none
+		sourceColumn: Status_Recurso
+
+	column Valor_Recuperado
+		dataType: decimal
+		lineageTag: 36798297-e5de-5fdd-b153-cf038dbd51ef
+		summarizeBy: none
+		sourceColumn: Valor_Recuperado
+
+	column Valor_Perda_Definitiva
+		dataType: decimal
+		lineageTag: 298885df-8dac-5f86-bfb4-d04705e21909
+		summarizeBy: none
+		sourceColumn: Valor_Perda_Definitiva
+
+	partition fEventos_Glosa = m
+		mode: import
+		source =
+				let
+				    Headers = Table.PromoteHeaders(Excel.Workbook(File.Contents(CaminhoFonte), null, true){[Item="fEventos_Glosa",Kind="Sheet"]}[Data], [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Headers, {"ID_Evento_Glosa", "ID_Atendimento", "ID_Unidade", "ID_Convenio", "Data_Atendimento", "Data_Glosa", "Motivo_Glosa", "Valor_Glosado", "Data_Abertura_Recurso", "Data_Resolucao_Recurso", "Status_Recurso", "Valor_Recuperado", "Valor_Perda_Definitiva"})
+				in
+				    Table.TransformColumnTypes(Selected, {{"ID_Evento_Glosa", type text}, {"ID_Atendimento", type text}, {"ID_Unidade", type text}, {"ID_Convenio", type text}, {"Data_Atendimento", type date}, {"Data_Glosa", type date}, {"Motivo_Glosa", type text}, {"Valor_Glosado", Currency.Type}, {"Data_Abertura_Recurso", type date}, {"Data_Resolucao_Recurso", type date}, {"Status_Recurso", type text}, {"Valor_Recuperado", Currency.Type}, {"Valor_Perda_Definitiva", Currency.Type}}, "en-US")

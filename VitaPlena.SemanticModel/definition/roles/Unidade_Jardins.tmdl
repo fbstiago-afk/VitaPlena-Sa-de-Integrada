@@ -1,0 +1,6 @@
+role Unidade_Jardins
+	modelPermission: read
+
+	tablePermission dUnidades = dUnidades[ID_Unidade] = "UNI-02"
+
+	annotation PBI_Id = b3352d1d085d4ba996da22d8ed8267d1

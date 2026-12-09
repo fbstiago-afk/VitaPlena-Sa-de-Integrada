@@ -1,0 +1,6 @@
+role Unidade_Ribeirao
+	modelPermission: read
+
+	tablePermission dUnidades = dUnidades[ID_Unidade] = "UNI-03"
+
+	annotation PBI_Id = c09558626b474268b58c4dc6aa64531b

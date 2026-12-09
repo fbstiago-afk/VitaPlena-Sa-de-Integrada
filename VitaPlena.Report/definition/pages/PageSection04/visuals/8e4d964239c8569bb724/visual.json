@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "8e4d964239c8569bb724",
+  "position": {
+    "x": 24,
+    "y": 140,
+    "width": 648,
+    "height": 58,
+    "z": 3900,
+    "tabOrder": 3900
+  },
+  "visualGroup": {
+    "displayName": "Filtros de unidade e mês",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

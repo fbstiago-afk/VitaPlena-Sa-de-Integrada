@@ -1,0 +1,28 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Abrir filtros · PageSection05",
+  "name": "f0bc231e6561593ab1b3",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true,
+    "targetVisualNames": [
+      "9b097f56cce25fd0867c",
+      "272e479d826852b5935f",
+      "b66b324f7b2f5e4c9063"
+    ]
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "PageSection05",
+    "sections": {
+      "PageSection05": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "9b097f56cce25fd0867c": {
+            "isHidden": false
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+expression CaminhoFonte = "E:\Projetos BI\27 - VitaPlena Saúde Integrada\VitaPlena_Base_BI_2025_2026_v2_Auditada.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 89848eb0-4902-4952-9ead-44017919125e

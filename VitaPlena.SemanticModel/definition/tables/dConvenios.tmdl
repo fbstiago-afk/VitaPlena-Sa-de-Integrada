@@ -1,0 +1,47 @@
+table dConvenios
+	lineageTag: 249dc728-3814-5a53-9570-312916e14ace
+
+	column ID_Convenio
+		dataType: string
+		lineageTag: d3e76944-7710-53d2-8d93-347f3af720f2
+		summarizeBy: none
+		sourceColumn: ID_Convenio
+
+	column Nome_Convenio
+		dataType: string
+		lineageTag: ccd31d4d-4292-5cfa-8784-13a373a85cf3
+		summarizeBy: none
+		sourceColumn: Nome_Convenio
+
+	column Modalidade
+		dataType: string
+		lineageTag: 0dcb98b4-f28a-5d3f-9397-a136f50c8565
+		summarizeBy: none
+		sourceColumn: Modalidade
+
+	column Prazo_Medio_Recebimento_Dias
+		dataType: int64
+		lineageTag: 8b585d9a-5f53-5bda-bb36-9730cbb1a1c2
+		summarizeBy: none
+		sourceColumn: Prazo_Medio_Recebimento_Dias
+
+	column Taxa_Glosa_Media_Esperada
+		dataType: string
+		lineageTag: f678713b-9426-5833-8f6e-5058af9b1450
+		summarizeBy: none
+		sourceColumn: Taxa_Glosa_Media_Esperada
+
+	column Fator_Tabela
+		dataType: double
+		lineageTag: ace96622-7457-5661-9922-31663522a417
+		summarizeBy: none
+		sourceColumn: Fator_Tabela
+
+	partition dConvenios = m
+		mode: import
+		source =
+				let
+				    Headers = Table.PromoteHeaders(Excel.Workbook(File.Contents(CaminhoFonte), null, true){[Item="dConvenios",Kind="Sheet"]}[Data], [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Headers, {"ID_Convenio", "Nome_Convenio", "Modalidade", "Prazo_Medio_Recebimento_Dias", "Taxa_Glosa_Media_Esperada", "Fator_Tabela"})
+				in
+				    Table.TransformColumnTypes(Selected, {{"ID_Convenio", type text}, {"Nome_Convenio", type text}, {"Modalidade", type text}, {"Prazo_Medio_Recebimento_Dias", Int64.Type}, {"Taxa_Glosa_Media_Esperada", type text}, {"Fator_Tabela", type number}}, "en-US")
