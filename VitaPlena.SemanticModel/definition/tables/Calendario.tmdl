@@ -34,4 +34,4 @@ table Calendario
 				let
 				    Datas = List.Dates(#date(2024,12,1), 1126, #duration(1,0,0,0))
 				in
-				    #table(type table [Data=date, Mes=text, Dia=text, Semana=text], List.Transform(Datas, each {_, Date.ToText(_, "yyyy-MM"), Text.From(Date.Day(_)), Date.ToText(_, "ddd", "pt-BR")}))
+				    #table(type table [Data=date, Mes=text, Dia=text, Semana=text], List.Transform(Datas, each {_, Date.ToText(_, "yyyy-MM"), Date.ToText(_, "dd", "pt-BR"), Date.ToText(_, "ddd", "pt-BR")}))

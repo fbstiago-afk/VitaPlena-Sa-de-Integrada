@@ -6,7 +6,7 @@
     "y": 320,
     "z": 320,
     "width": 613,
-    "height": 346,
+    "height": 198,
     "tabOrder": 320
   },
   "visual": {
@@ -115,19 +115,6 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "visualTooltip": [
-        {
-          "properties": {
-            "section": {
-              "expr": {
-                "Literal": {
-                  "Value": "'PageSection09'"
                 }
               }
             }

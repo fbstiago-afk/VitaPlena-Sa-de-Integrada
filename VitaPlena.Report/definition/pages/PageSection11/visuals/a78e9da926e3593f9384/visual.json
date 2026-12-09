@@ -134,19 +134,6 @@
             }
           }
         }
-      ],
-      "visualTooltip": [
-        {
-          "properties": {
-            "section": {
-              "expr": {
-                "Literal": {
-                  "Value": "'PageSection09'"
-                }
-              }
-            }
-          }
-        }
       ]
     }
   }

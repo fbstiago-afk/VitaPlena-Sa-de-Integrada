@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "b23a66868d495e2b9ea4",
   "position": {
     "x": 643,
     "y": 482,
-    "width": 613,
-    "height": 184,
     "z": 400,
+    "height": 184,
+    "width": 613,
     "tabOrder": 400
   },
   "visual": {
@@ -26,7 +26,8 @@
                   "Property": "Nome_Unidade"
                 }
               },
-              "queryRef": "dUnidades.Nome_Unidade"
+              "queryRef": "dUnidades.Nome_Unidade",
+              "active": true
             }
           ]
         },
