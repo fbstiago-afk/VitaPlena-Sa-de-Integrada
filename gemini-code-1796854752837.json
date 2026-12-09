@@ -1,0 +1,41 @@
+{
+  "name": "VitaPlena Saude Integrada",
+  "dataColors": [
+    "#0F3D5E",
+    "#0F9D92",
+    "#3B82F6",
+    "#64748B",
+    "#D97706",
+    "#B91C1C",
+    "#14B8A6",
+    "#1E293B"
+  ],
+  "background": "#F5F7FA",
+  "foreground": "#172B4D",
+  "tableAccent": "#0F9D92",
+  "good": "#0F9D92",
+  "neutral": "#D97706",
+  "bad": "#B91C1C",
+  "textClasses": {
+    "callout": {
+      "fontSize": 28,
+      "fontFace": "Segoe UI",
+      "color": "#172B4D"
+    },
+    "title": {
+      "fontSize": 13,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#172B4D"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#64748B"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#64748B"
+    }
+  }
+}

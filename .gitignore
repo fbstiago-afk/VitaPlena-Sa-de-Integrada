@@ -1,0 +1,20 @@
+# Dados de origem e dados pessoais, mesmo quando sinteticos
+*.xlsx
+*.xls
+*.csv
+*.parquet
+*.zip
+
+# Artefatos locais do Power BI Desktop
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+**/.pbi/backup.abf
+*.pbix
+*.pbit
+
+# Temporarios
+~$*
+.DS_Store
+Thumbs.db
+__pycache__/

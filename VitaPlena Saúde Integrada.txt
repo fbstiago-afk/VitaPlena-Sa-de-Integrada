@@ -1,0 +1,40 @@
+1. A Empresa Fictícia: VitaPlena Saúde Integrada
+Razão Social / Marca: VitaPlena Saúde Integrada Ltda.
+
+Porte & Estrutura: Rede de clínicas multidisciplinares de médio porte (PME em expansão), com 3 unidades no estado de São Paulo (VitaPlena Cambuí em Campinas, VitaPlena Jardins em São Paulo e VitaPlena Ribeirão em Ribeirão Preto), totalizando 24 consultórios/salas e 15 especialistas (corpo clínico híbrido entre CLT e médicos/dentistas parceiros).
+
+Posicionamento: "Cuidado clínico integrado com precisão diagnóstica e experiência acolhedora."
+
+Modelo de Negócio (3 Verticais + 3 Fontes de Receita)
+A VitaPlena opera na interseção entre saúde preventiva, reabilitação oral e estética médica, equilibrando volume de convênios com alta margem de procedimentos particulares e recorrência:
+
+Verticais Clínicas:
+
+Medicina Clínica (Porta de Entrada): Cardiologia, Endocrinologia, Ortopedia, Ginecologia, Nutrologia e Check-ups executivos. Gera fluxo contínuo de pacientes e encaminhamentos internos (cross-sell).
+
+Odontologia Especializada: Implantodontia, Reabilitação Oral, Ortodontia com alinhadores e Lentes de Contato Dental. Alto ticket médio, porém com forte peso de insumos laboratoriais e repasse técnico.
+
+Estética Avançada & Dermatologia: Toxina botulínica, bioestimuladores de colágeno, ácido hialurônico, laser fracionado e ultrassom microfocado. Principal motor de margem de contribuição e recorrência programada.
+
+Fontes de Receita:
+
+Particular Direto (100% Tabela): Liquidação imediata (D+2) e zero glosa.
+
+VitaPlena Club (Assinatura Preventiva): Programa de recorrência com desconto de 12% sobre tabela, liquidação em D+5 e menor índice de absenteísmo.
+
+Convênios Selecionados (Bradesco Saúde, SulAmérica, Amil One e Unimed): Fator de tabela reduzido (65% a 72%), prazo médio de recebimento entre 38 e 54 dias e exposição a glosas operacionais.
+
+Cultura Organizacional & Rituais de Gestão
+Missão: Integrar medicina preventiva, odontologia e estética em uma jornada contínua de saúde, guiada por dados e atendimento humanizado.
+
+Visão: Ser referência regional em eficiência clínica e experiência do paciente no interior e capital paulista.
+
+Valores:
+
+Tempo do Paciente é Sagrado: Monitoramento rigoroso de pontualidade (Tempo_Espera_Min) e índice de recomendação (NPS).
+
+Agenda Inteligente: Hora clínica ociosa não estoca; cada sala e horário tem custo fixo associado.
+
+Transparência na Margem: Faturar alto em convênio sem controlar repasse, insumos e glosas destrói caixa.
+
+Ritual Data-Driven: Reunião semanal de Huddle Operacional (segundas-feiras, 8h) com os gestores das 3 unidades para revisar o No-Show da semana anterior, confirmar agendas de alto risco e auditar pendências de faturamento de convênios.
