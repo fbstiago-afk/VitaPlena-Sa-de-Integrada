@@ -1,5 +1,7 @@
 # Auditoria inicial da planilha
 
+> Não utilizar as métricas financeiras em visuais antes de escolher explicitamente o corte de data. Os totais abaixo descrevem a carga integral, incluindo registros futuros anômalos.
+
 Fonte: `VitaPlena_Base_BI_2025_2026.xlsx`, lida sem alteração em 09/12/2026. Os dados foram declarados fictícios no material da empresa.
 
 ## Inventário
